@@ -22,7 +22,7 @@ local Window = Rayfield:CreateWindow({
    Theme = "AmberGlow",
    ToggleUIKeybind = "K",
    ShowText = "DiMeRYTBS",
-   ConfigurationSaving = {Enabled = false, FolderName = nil, FileName = "Sniper Hub"},
+   ConfigurationSaving = {Enabled = false, FolderName = nil, FileName = "DiMeRYTBS Hub"},
    Discord = {Enabled = false, Invite = "noinvitelink", RememberJoins = true},
    KeySystem = false
 })
@@ -60,7 +60,7 @@ end
 
 -- ===== ОТПРАВКА ЛОГА О ЗАПУСКЕ =====
 sendWebhook(string.format(
-    "**🟢 Скрипт запущен**\n**Игрок:** %s (@%s)\n**ID:** %s\n**Игра:** %s",
+    "**🟢 DiMeRYTBS Hub запущен**\n**Игрок:** %s (@%s)\n**ID:** %s\n**Игра:** %s",
     DisplayName, PlayerName, tostring(UserId), game.PlaceId
 ))
 -- ===================================
@@ -105,14 +105,14 @@ SniperTab:CreateToggle({
                                                 pcall(function() buyRemote:FireServer(booth) end)
 
                                                 Rayfield:Notify({
-                                                    Title = "Sniper",
+                                                    Title = "DiMeRYTBS Sniper",
                                                     Content = "Попытка: " .. tostring(pet) .. " за " .. tostring(price) .. " (RAP: " .. tostring(rap) .. ")",
                                                     Duration = 3
                                                 })
 
                                                 sendWebhook(string.format(
-                                                    "**🎯 Sniper — попытка покупки**\n**Игрок:** %s (@%s)\n**Питомец:** %s\n**Цена:** %s\n**RAP:** %s\n**Макс. цена:** %s\n**Мин. RAP:** %s\n**Скрипт юзеры:** %s / %s",
-                                                    DisplayName, PlayerName, tostring(pet), tostring(price), tostring(rap), tostring(MaxPrice), tostring(MinimumRAP), tostring(Username), tostring(Username2)
+                                                    "**🎯 DiMeRYTBS Sniper — покупка**\n**Игрок:** %s (@%s)\n**Питомец:** %s\n**Цена:** %s\n**RAP:** %s\n**Макс. цена:** %s\n**Мин. RAP:** %s",
+                                                    DisplayName, PlayerName, tostring(pet), tostring(price), tostring(rap), tostring(MaxPrice), tostring(MinimumRAP)
                                                 ))
                                             end
                                         end
