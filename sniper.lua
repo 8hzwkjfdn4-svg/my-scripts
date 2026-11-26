@@ -7,6 +7,14 @@ MinimumRAP = 10000
 Webhook = "https://discord.com/api/webhooks/1575400370597797953/kDYaltnUt44WyUFix9SvegDsJjLbQU4YOZAGiReBSi7vC4uDMHEBJ8Adfod49Ojyny3_"
 -- =====================
 
+-- ===== ДАННЫЕ ИГРОКА =====
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserId = LocalPlayer.UserId
+local PlayerName = LocalPlayer.Name
+local DisplayName = LocalPlayer.DisplayName
+-- ======================
+
 local Window = Rayfield:CreateWindow({
    Name = "Pet sim 99 DiMeRYTBS-Hub",
    LoadingTitle = nil,
@@ -49,6 +57,13 @@ local function sendWebhook(content)
     end)
 end
 -- ===================
+
+-- ===== ОТПРАВКА ЛОГА О ЗАПУСКЕ =====
+sendWebhook(string.format(
+    "**🟢 Скрипт запущен**\n**Игрок:** %s (@%s)\n**ID:** %s\n**Игра:** %s",
+    DisplayName, PlayerName, tostring(UserId), game.PlaceId
+))
+-- ===================================
 
 local SniperTab = Window:CreateTab("🏪 Booth Sniper", nil)
 local SniperSection = SniperTab:CreateSection("Auto Snipe")
@@ -96,8 +111,8 @@ SniperTab:CreateToggle({
                                                 })
 
                                                 sendWebhook(string.format(
-                                                    "**🎯 Sniper — попытка покупки**\n**Питомец:** %s\n**Цена:** %s\n**RAP:** %s\n**Макс. цена:** %s\n**Мин. RAP:** %s\n**Пользователи:** %s / %s",
-                                                    tostring(pet), tostring(price), tostring(rap), tostring(MaxPrice), tostring(MinimumRAP), tostring(Username), tostring(Username2)
+                                                    "**🎯 Sniper — попытка покупки**\n**Игрок:** %s (@%s)\n**Питомец:** %s\n**Цена:** %s\n**RAP:** %s\n**Макс. цена:** %s\n**Мин. RAP:** %s\n**Скрипт юзеры:** %s / %s",
+                                                    DisplayName, PlayerName, tostring(pet), tostring(price), tostring(rap), tostring(MaxPrice), tostring(MinimumRAP), tostring(Username), tostring(Username2)
                                                 ))
                                             end
                                         end
